@@ -14,9 +14,15 @@ export default async function handler(req, res) {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       used_at TIMESTAMPTZ
     )`;
-    const result = await sql`SELECT status FROM credit_claim_ids WHERE claim_id = ${claimId} LIMIT 1`;
-    if (!result.rows.length) return res.status(404).json({ ok: false, error: "This claim ID was not found." });
-    return res.status(200).json({ ok: true, status: result.rows[0].status });
+    // Atomic transition: only the first visit can consume an issued ID.
+    const consumed = await sql`UPDATE credit_claim_ids
+      SET status = 'USED', used_at = NOW()
+      WHERE claim_id = ${claimId} AND status = 'ISSUED'
+      RETURNING status`;
+    if (consumed.rows.length) return res.status(200).json({ ok: true, status: "USED", firstUse: true });
+    const existing = await sql`SELECT status FROM credit_claim_ids WHERE claim_id = ${claimId} LIMIT 1`;
+    if (!existing.rows.length) return res.status(404).json({ ok: false, error: "This claim ID was not found." });
+    return res.status(409).json({ ok: false, status: existing.rows[0].status, error: "This one-time claim ID has already been used." });
   } catch (error) {
     console.error("claim status:", error);
     return res.status(500).json({ ok: false, error: "Could not verify claim ID." });
