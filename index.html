@@ -16,6 +16,12 @@ h1{text-align:center;font-size:clamp(28px,7vw,38px);margin:0 0 8px;letter-spacin
 <body><main class="wrap">
 <div class="brand">HASIB • CREDIT WALLET</div>
 <section class="card">
+<div id="claimView" class="hidden">
+<h1>Congratulations!</h1><p class="sub">Your unique one-time claim ID has been generated.</p>
+<div class="balance"><small>YOUR PRIVATE CLAIM ID</small><div id="claimId" class="number" style="font-size:clamp(20px,6vw,32px);overflow-wrap:anywhere">—</div><div class="unit">This ID is reserved and will never be assigned to another user.</div></div>
+<div id="claimMessage" class="notice">A page visit does not confirm task completion. Credit can only be awarded after a supported provider verifies completion through a secure server callback.</div>
+<a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://tcp1-production.up.railway.app/">RETURN TO TCP WEBSITE</a>
+</div>
 <div id="authView">
 <h1 id="formTitle">Welcome Back</h1><p class="sub" id="formSub">Sign in to access your credit wallet.</p>
 <form id="authForm">
@@ -46,6 +52,7 @@ $("switchMode").addEventListener("click",()=>setMode(mode==="login"?"register":"
 $("authForm").addEventListener("submit",async e=>{e.preventDefault();const btn=$("submitBtn");btn.disabled=true;message("Please wait…");try{const r=await fetch("/api/auth/"+mode,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("email").value,password:$("password").value})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Request failed");$("password").value="";await loadWallet();}catch(err){message(err.message);}finally{btn.disabled=false;}});
 async function loadWallet(){try{const r=await fetch("/api/me",{cache:"no-store"});if(!r.ok){$("walletView").classList.add("hidden");$("authView").classList.remove("hidden");return;}const data=await r.json();$("balance").textContent=data.user.credits;$("runtime").textContent=data.user.runtimeHours+" hours";$("accountEmail").textContent=data.user.email;$("authView").classList.add("hidden");$("walletView").classList.remove("hidden");message("Wallet loaded successfully.",true);}catch{message("Could not connect to wallet.");}}
 $("logoutBtn").addEventListener("click",async()=>{await fetch("/api/auth/logout",{method:"POST"});$("walletView").classList.add("hidden");$("authView").classList.remove("hidden");message("Signed out.");});
-loadWallet();
+async function loadClaimPage(){const token=new URLSearchParams(location.search).get("userid");if(!token)return false;$("authView").classList.add("hidden");$("walletView").classList.add("hidden");$("claimView").classList.remove("hidden");$("claimId").textContent=token;try{const r=await fetch("/api/claim/status?userid="+encodeURIComponent(token),{cache:"no-store"});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"This claim ID is invalid.");$("claimMessage").textContent="Claim ID status: "+d.status+". This ID is permanently reserved and will not be reissued. A credit is not added until a supported provider confirms completion.";}catch(e){$("claimMessage").textContent=e.message||"Could not verify this claim ID.";}return true;}
+if(!loadClaimPage())loadWallet();
 </script>
 </body></html>
