@@ -1,58 +1,34 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090f">
-<title>HASIB CREDIT | Wallet</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090f">
+<title>Congratulations | HASIB CREDIT</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#31215a 0,transparent 48%),#09090f;color:#f7f5ff;font-family:Inter,system-ui,Segoe UI,sans-serif;display:grid;place-items:center;padding:20px}
-.wrap{width:min(100%,520px)}.brand{text-align:center;color:#b9a3ff;font-size:12px;letter-spacing:4px;font-weight:800;margin:12px 0 22px}.card{background:rgba(20,18,31,.96);border:1px solid #373047;border-radius:24px;padding:clamp(20px,5vw,30px);box-shadow:0 24px 90px #0008}
-h1{text-align:center;font-size:clamp(28px,7vw,38px);margin:0 0 8px;letter-spacing:-1.5px}.sub{text-align:center;color:#aaa4b8;margin:0 0 25px;font-size:14px}
-.balance{background:linear-gradient(135deg,#21183a,#171425);border:1px solid #4b3b70;border-radius:18px;padding:20px;text-align:center}.balance small{color:#bdb2d5;letter-spacing:2px;font-size:10px;font-weight:800}.number{font-size:54px;font-weight:850;line-height:1.2;margin:8px 0;color:#c7adff}.unit{color:#aaa4b8;font-size:13px}
-.field{margin:14px 0}.field label{display:block;font-size:12px;color:#c9bfd9;margin-bottom:7px}.field input{width:100%;padding:14px;border-radius:11px;border:1px solid #403750;background:#100e18;color:white;font-size:15px;outline:none}.field input:focus{border-color:#a78bfa}
-.btn{width:100%;border:0;border-radius:12px;padding:14px;background:#a78bfa;color:#140d25;font-size:14px;font-weight:850;cursor:pointer;margin-top:8px}.btn.secondary{background:#292238;color:#ddd2ff;border:1px solid #493d60}.btn:disabled{opacity:.6;cursor:wait}
-.switch{text-align:center;color:#aaa4b8;font-size:13px;margin:18px 0 0}.switch a{color:#c7adff;cursor:pointer;text-decoration:none;font-weight:700}.notice{margin:18px 0 0;padding:13px;border:1px solid #4b3b70;background:#171326;border-radius:12px;color:#d8caff;font-size:12px;line-height:1.6}.status{min-height:22px;text-align:center;color:#f2c879;font-size:13px;margin-top:13px}.status.ok{color:#9ee6bd}.meta{display:flex;justify-content:space-between;color:#aaa4b8;font-size:12px;margin-top:16px;padding-top:15px;border-top:1px solid #302a3b}.hidden{display:none!important}.foot{text-align:center;color:#777183;font-size:11px;margin:20px 0}.account{font-size:13px;color:#c9bfd9;text-align:center;margin:0 0 18px;overflow-wrap:anywhere}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% -20%,#31215a 0,transparent 48%),#09090f;color:#f7f5ff;font-family:Inter,system-ui,Segoe UI,sans-serif}
+.wrap{width:min(100%,480px)}
+.brand{text-align:center;color:#b9a3ff;font-size:12px;letter-spacing:4px;font-weight:800;margin:12px 0 22px}
+.card{background:rgba(20,18,31,.96);border:1px solid #373047;border-radius:24px;padding:clamp(24px,6vw,36px);box-shadow:0 24px 90px #0008;text-align:center}
+.icon{width:76px;height:76px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:#1c382b;border:1px solid #347a55;color:#8ff0b4;font-size:38px}
+h1{font-size:clamp(30px,8vw,40px);letter-spacing:-1.5px;margin:0 0 10px}
+.sub{color:#aaa4b8;font-size:15px;line-height:1.7;margin:0 0 26px}
+.btn{display:block;width:100%;padding:15px 18px;border-radius:12px;background:#a78bfa;color:#140d25;text-decoration:none;font-size:14px;font-weight:850}
+.foot{text-align:center;color:#777183;font-size:11px;margin:20px 0}
 </style>
 </head>
-<body><main class="wrap">
-<div class="brand">HASIB • CREDIT WALLET</div>
-<section class="card">
-<div id="claimView" class="hidden">
-<h1>Congratulations!</h1><p class="sub">Your unique one-time claim ID has been generated.</p>
-<div class="balance"><small>YOUR PRIVATE CLAIM ID</small><div id="claimId" class="number" style="font-size:clamp(20px,6vw,32px);overflow-wrap:anywhere">—</div><div class="unit">This ID is reserved and will never be assigned to another user.</div></div>
-<div id="claimMessage" class="notice">A page visit does not confirm task completion. Credit can only be awarded after a supported provider verifies completion through a secure server callback.</div>
-<a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://tcp1-production.up.railway.app/">RETURN TO TCP WEBSITE</a>
-</div>
-<div id="authView">
-<h1 id="formTitle">Welcome Back</h1><p class="sub" id="formSub">Sign in to access your credit wallet.</p>
-<form id="authForm">
-<div class="field"><label for="email">EMAIL ADDRESS</label><input id="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></div>
-<div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" minlength="8" maxlength="200" required placeholder="At least 8 characters"></div>
-<button class="btn" id="submitBtn" type="submit">SIGN IN</button>
-</form>
-<p class="switch"><span id="switchText">New here?</span> <a id="switchMode">Create an account</a></p>
-</div>
-<div id="walletView" class="hidden">
-<h1>Your Credit Wallet</h1><p class="sub">Your balance is linked to your account.</p>
-<p class="account" id="accountEmail"></p>
-<div class="balance"><small>AVAILABLE BALANCE</small><div class="number" id="balance">0</div><div class="unit">CREDITS</div></div>
-<div class="meta"><span>Bot runtime value</span><strong id="runtime">0 hours</strong></div>
-<div class="notice"><strong>Wallet protection enabled.</strong><br>Direct visits and browser redirects never grant credits. Credits can only be added after an eligible provider confirms completion through a verified server callback.</div>
-<button class="btn secondary" id="logoutBtn">SIGN OUT</button>
-</div>
-<div class="status" id="status" role="status" aria-live="polite"></div>
-</section>
-<div class="foot">© <span id="year"></span> HASIB CREDIT • Secure wallet</div>
+<body>
+<main class="wrap">
+  <div class="brand">HASIB • CREDIT</div>
+  <section class="card">
+    <div class="icon" aria-hidden="true">✓</div>
+    <h1>Congratulations!</h1>
+    <p class="sub">Thank you for visiting. You can now return to the main TCP website.</p>
+    <a class="btn" href="https://tcp1-production.up.railway.app/">RETURN TO MAIN WEBSITE</a>
+  </section>
+  <div class="foot">© <span id="year"></span> HASIB CREDIT</div>
 </main>
-<script>
-const $=id=>document.getElementById(id);let mode="login";
-$("year").textContent=new Date().getFullYear();
-function message(text,ok=false){$("status").textContent=text;$("status").className="status"+(ok?" ok":"");}
-function setMode(next){mode=next;$("formTitle").textContent=mode==="login"?"Welcome Back":"Create Account";$("formSub").textContent=mode==="login"?"Sign in to access your credit wallet.":"Register with your email to create a wallet."; $("submitBtn").textContent=mode==="login"?"SIGN IN":"CREATE ACCOUNT";$("switchText").textContent=mode==="login"?"New here?":"Already registered?";$("switchMode").textContent=mode==="login"?"Create an account":"Sign in";$("password").value="";$("password").autocomplete=mode==="login"?"current-password":"new-password";message("");}
-$("switchMode").addEventListener("click",()=>setMode(mode==="login"?"register":"login"));
-$("authForm").addEventListener("submit",async e=>{e.preventDefault();const btn=$("submitBtn");btn.disabled=true;message("Please wait…");try{const r=await fetch("/api/auth/"+mode,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("email").value,password:$("password").value})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Request failed");$("password").value="";await loadWallet();}catch(err){message(err.message);}finally{btn.disabled=false;}});
-async function loadWallet(){try{const r=await fetch("/api/me",{cache:"no-store"});if(!r.ok){$("walletView").classList.add("hidden");$("authView").classList.remove("hidden");return;}const data=await r.json();$("balance").textContent=data.user.credits;$("runtime").textContent=data.user.runtimeHours+" hours";$("accountEmail").textContent=data.user.email;$("authView").classList.add("hidden");$("walletView").classList.remove("hidden");message("Wallet loaded successfully.",true);}catch{message("Could not connect to wallet.");}}
-$("logoutBtn").addEventListener("click",async()=>{await fetch("/api/auth/logout",{method:"POST"});$("walletView").classList.add("hidden");$("authView").classList.remove("hidden");message("Signed out.");});
-async function loadClaimPage(){const token=new URLSearchParams(location.search).get("userid");if(!token)return false;$("authView").classList.add("hidden");$("walletView").classList.add("hidden");$("claimView").classList.remove("hidden");$("claimId").textContent=token;try{const r=await fetch("/api/claim/status?userid="+encodeURIComponent(token),{cache:"no-store"});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"This claim ID is invalid.");$("claimMessage").textContent="Claim ID status: "+d.status+". This ID is permanently reserved and will not be reissued. A credit is not added until a supported provider confirms completion.";}catch(e){$("claimMessage").textContent=e.message||"Could not verify this claim ID.";}return true;}
-if(!loadClaimPage())loadWallet();
-</script>
-</body></html>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
