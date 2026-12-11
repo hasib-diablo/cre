@@ -1,0 +1,8 @@
+{
+  "name": "hasib-credit-wallet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vercel dev" },
+  "dependencies": { "@vercel/postgres": "^0.10.0" }
+}
