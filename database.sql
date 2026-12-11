@@ -16,3 +16,14 @@ CREATE TABLE IF NOT EXISTS credit_transactions (
   source TEXT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ 
+-- Globally unique, never-reissued IDs created by the authenticated TCP website.
+CREATE TABLE IF NOT EXISTS credit_claim_ids (
+  claim_id VARCHAR(64) PRIMARY KEY,
+  tcp_user_id BIGINT NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'ISSUED' CHECK (status IN ('ISSUED', 'USED', 'EXPIRED')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  used_at TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS credit_claim_ids_tcp_user_idx ON credit_claim_ids (tcp_user_id);
